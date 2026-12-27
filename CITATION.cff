@@ -9,9 +9,6 @@ authors:
   - family-names: Hasib
     given-names: "Md. Mesbahuddin"
     affiliation: "Rajshahi University of Engineering & Technology"
-  - family-names: Faruk
-    given-names: "Md. Farukuzzaman"
-    affiliation: "Rajshahi University of Engineering & Technology"
 references:
   - type: data
     title: "Axial CT imaging dataset for AI-powered kidney stone detection: a resource for deep learning research"
