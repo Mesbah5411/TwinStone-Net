@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, and cite the CT collection named in the references."
+title: "TwinStone-Net: counterfactual stone twins for kidney stone detection on computed tomography"
+type: software
+version: "1.0"
+date-released: 2026-12-27
+license: AGPL-3.0-only
+authors:
+  - family-names: Hasib
+    given-names: "Md. Mesbahuddin"
+    affiliation: "Rajshahi University of Engineering & Technology"
+  - family-names: Faruk
+    given-names: "Md. Farukuzzaman"
+    affiliation: "Rajshahi University of Engineering & Technology"
+references:
+  - type: data
+    title: "Axial CT imaging dataset for AI-powered kidney stone detection: a resource for deep learning research"
+    doi: 10.17632/fwhytt5mzd.2
+    year: 2025
+    authors:
+      - family-names: Abdalla
+        given-names: "Peshraw Ahmed"
+      - family-names: Mahmood
+        given-names: "Bander Sidiq"
+      - family-names: Hama
+        given-names: "Nawzad Rasul"

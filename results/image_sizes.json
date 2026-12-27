@@ -1,0 +1,41 @@
+{
+ "slices": 3364,
+ "sizes": 1797,
+ "most_common": [
+  1275,
+  737
+ ],
+ "most_common_slices": 1381,
+ "width": {
+  "median": 827.0,
+  "low": 392,
+  "high": 1275
+ },
+ "height": {
+  "median": 601.0,
+  "low": 261,
+  "high": 737
+ },
+ "body_width": {
+  "FA": {
+   "median": 560.5,
+   "low": 285,
+   "high": 925
+  },
+  "ME": {
+   "median": 718.0,
+   "low": 516,
+   "high": 783
+  },
+  "RA": {
+   "median": 687.0,
+   "low": 388,
+   "high": 948
+  },
+  "all": {
+   "median": 685.0,
+   "low": 285,
+   "high": 948
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "removed": {
+  "n": 102,
+  "FP": 0,
+  "FN": 0,
+  "stone": 42,
+  "patients": 5,
+  "accuracy": 1.0
+ },
+ "all": {
+  "n": 1978,
+  "FP": 3,
+  "FN": 10,
+  "stone": 970,
+  "patients": 107,
+  "accuracy": 0.993427704752275
+ }
+}

@@ -1,0 +1,10 @@
+# CT pictures and prepared data never belong in the repository
+*.jpg
+*.jpeg
+*.npy
+*.dcm
+Original/
+cache/
+cache_*/
+__pycache__/
+*.pyc

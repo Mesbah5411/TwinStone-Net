@@ -1,0 +1,34 @@
+{
+ "size": "l",
+ "settings": {
+  "a": 1.6333556809676708,
+  "b": -2.7778630395244583,
+  "slice_cut": 0.822025031400176,
+  "patient_cut": 2.7990878882255323,
+  "unsure_band": 2.6786764232801366
+ },
+ "cfg": {
+  "epochs": 24,
+  "per_epoch": 1536,
+  "batch": 12,
+  "lr": 0.0001,
+  "head_lr": 0.0005,
+  "wd": 0.05,
+  "warmup": 1,
+  "ema": 0.998,
+  "folds": 5,
+  "seed": 42
+ },
+ "code": {
+  "data.py": "b0dbcc5aa0fcd4fedbc3d18cd5495b783f0643b0ff3ce0e7e49504fba1675b54",
+  "model.py": "4d3915b5254ff9d6dce049fc556ff717d098a9068011dcee501821134682571b",
+  "train.py": "dc0a4f2925dfc431373a216e72c0d7772e65b2fe873c43d6e79c0aa8cd039f58"
+ },
+ "weights": {
+  "fold0": "e90593779b706e74d3daeced0f322588a728cae3fdac93eb972d542eb38b53f7",
+  "fold1": "b207e8c7cce77eb53e61be76ce8d660e28b84e00301c7c461e089f306ab6bc63",
+  "fold2": "13db491d0d5398e2231918e2ae6466739964dbe442f2fb40a7e4026050d88e8e",
+  "fold3": "d84f21f23f3f03b72b2f9df420b42885da6811a2258ad10fb483a4042561a5d8",
+  "fold4": "a333202d527fbb10b0000fda05483d2b23e3952504d78e90386b4e5e137a29b1"
+ }
+}

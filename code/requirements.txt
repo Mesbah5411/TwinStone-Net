@@ -1,0 +1,11 @@
+# Versions used for the paper, with Python 3.10 on Windows 11 and an NVIDIA GeForce RTX 5070 (12 GB).
+# PyTorch was installed from https://download.pytorch.org/whl/cu128
+torch==2.7.1
+torchvision==0.22.1
+ultralytics==8.4.236
+opencv-python==5.0.0.93
+numpy==2.2.6
+pandas==2.3.1
+scipy==1.15.3
+scikit-learn==1.7.1
+matplotlib==3.10.5

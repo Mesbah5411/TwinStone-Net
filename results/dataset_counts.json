@@ -1,0 +1,106 @@
+{
+ "originals": 3364,
+ "folders": 201,
+ "folders_with_both_classes": 0,
+ "originals_by_hospital": {
+  "RA": 1978,
+  "ME": 938,
+  "FA": 448
+ },
+ "used": {
+  "FA": {
+   "slices": 412,
+   "stone": 144,
+   "patients": 60,
+   "groups": 52,
+   "stone_patients": 28,
+   "men": 39,
+   "women": 21
+  },
+  "ME": {
+   "slices": 817,
+   "stone": 380,
+   "patients": 25,
+   "groups": 20,
+   "stone_patients": 11,
+   "men": 15,
+   "women": 10
+  },
+  "RA": {
+   "slices": 1876,
+   "stone": 928,
+   "patients": 102,
+   "groups": 90,
+   "stone_patients": 58,
+   "men": 58,
+   "women": 44
+  },
+  "all": {
+   "slices": 3105,
+   "stone": 1452,
+   "patients": 187,
+   "groups": 162,
+   "stone_patients": 97,
+   "men": 112,
+   "women": 75
+  }
+ },
+ "slices_per_patient": {
+  "median": 12.0,
+  "low": 1,
+  "high": 68
+ },
+ "removed": {
+  "FA": 36,
+  "ME": 121,
+  "RA": 102
+ },
+ "folds": [
+  {
+   "slices": 167,
+   "stone": 125,
+   "patients": 16,
+   "groups": 13
+  },
+  {
+   "slices": 305,
+   "stone": 154,
+   "patients": 18,
+   "groups": 16
+  },
+  {
+   "slices": 424,
+   "stone": 163,
+   "patients": 24,
+   "groups": 17
+  },
+  {
+   "slices": 84,
+   "stone": 26,
+   "patients": 12,
+   "groups": 12
+  },
+  {
+   "slices": 249,
+   "stone": 56,
+   "patients": 15,
+   "groups": 14
+  }
+ ],
+ "windows": {
+  "all": 6210,
+  "detector": 6112,
+  "other": 98
+ },
+ "both_kidneys_found": {
+  "FA": 0.9975728155339806,
+  "ME": 0.9865361077111383,
+  "RA": 0.9546908315565032,
+  "all": 0.9687600644122383
+ },
+ "body_width_dev": {
+  "median": 677.0,
+  "low": 285,
+  "high": 925
+ }
+}

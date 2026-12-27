@@ -1,0 +1,13 @@
+{
+ "conf": 0.6,
+ "images": 89,
+ "kidneys": 177,
+ "found": 173,
+ "missed": 4,
+ "false_boxes": 2,
+ "recall": 0.9774011299435028,
+ "precision": 0.9885714285714285,
+ "slices_with_every_kidney_found": 0.9550561797752809,
+ "mAP50": 0.9854787441277582,
+ "mAP50_95": 0.636025159672833
+}

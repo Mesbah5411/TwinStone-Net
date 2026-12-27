@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kidney box checker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:#14171a;color:#e8eaed;font:15px/1.4 "Segoe UI",sans-serif}
+header,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#1f2428}
+button,select{font:inherit;color:inherit;background:#333a40;border:1px solid #4a535b;border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover{background:#414a52}
+button.main{background:#1d7a4f;border-color:#2a9b67;font-weight:600}
+button:focus-visible,select:focus-visible{outline:2px solid #7cc4ff}
+main{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:8px}
+canvas{cursor:crosshair}
+.grow{flex:1}
+#state{font-weight:600}
+#note{color:#ffcf70}
+label{display:flex;gap:6px;align-items:center}
+</style></head><body>
+<header>
+  <select id="split" aria-label="Image group">
+    <option value="train">Train (FA + ME)</option><option value="val">Validation (FA + ME)</option><option value="test">Test (RA)</option><option value="check">Accuracy check (new slices)</option>
+  </select>
+  <span id="count"></span><span id="name"></span><span id="state"></span><span class="grow"></span>
+  <label>Brightness <input type="range" id="bright" min="50" max="250" value="110"></label>
+  <label>Contrast <input type="range" id="contrast" min="50" max="300" value="130"></label>
+</header>
+<main id="area"><canvas id="cv"></canvas></main>
+<footer>
+  <button id="prev">← Previous</button><button id="next">Next →</button>
+  <button id="todo">Next unchecked (U)</button>
+  <button id="del">Delete selected box (Del)</button>
+  <button id="none">No kidney here (N)</button>
+  <button id="save" class="main">Boxes are right: save and next (Enter)</button>
+  <span id="note" role="status"></span>
+</footer>
+<script>
+const $=id=>document.getElementById(id), cv=$('cv'), g=cv.getContext('2d');
+let list=[],i=0,boxes=[],sel=-1,W=1,H=1,k=1,drag=null,checked=false,dirty=false,img=new Image(),ready=false,ticket=0;
+const cur=()=>list.filter(x=>x.key.startsWith($('split').value+'/'));
+async function start(){list=await(await fetch('/list')).json();jump();}
+function jump(){const c=cur(),n=c.findIndex(x=>!x.checked);i=n<0?0:n;load();}
+async function load(){
+  const c=cur(),t=++ticket;ready=false;if(!c.length)return;
+  i=(i+c.length)%c.length;const key=c[i].key;
+  const d=await(await fetch('/item/'+key)).json(),im=new Image();im.src='/image/'+key;await im.decode();
+  if(t!==ticket)return;
+  img=im;W=d.w;H=d.h;boxes=d.boxes;checked=d.checked;sel=-1;dirty=false;drag=null;ready=true;
+  $('name').textContent=key.split('/')[1];
+  $('note').textContent=/^(test|check)\//.test(key)&&!checked?'These images start empty on purpose. Draw a box on every kidney yourself.':'';
+  size();
+}
+function size(){const a=$('area');k=Math.min((a.clientWidth-16)/W,(a.clientHeight-16)/H);cv.width=W*k;cv.height=H*k;draw();}
+function draw(){
+  const c=cur();$('count').textContent=`${c.filter(x=>x.checked).length} of ${c.length} checked · image ${i+1}`;
+  $('state').textContent=dirty?'Changed, not saved':checked?'Checked ✓':'Not checked yet';
+  $('state').style.color=dirty?'#ffcf70':checked?'#5fd39a':'#ff9c7a';
+  g.filter=`brightness(${$('bright').value}%) contrast(${$('contrast').value}%)`;g.drawImage(img,0,0,cv.width,cv.height);g.filter='none';
+  boxes.forEach((b,n)=>{g.strokeStyle=n===sel?'#ffd84d':checked||dirty?'#4ade80':'#ff9c40';g.lineWidth=2;
+    g.setLineDash(checked||dirty?[]:[7,4]);g.strokeRect(b[0]*k,b[1]*k,(b[2]-b[0])*k,(b[3]-b[1])*k);g.setLineDash([]);
+    if(n===sel){g.fillStyle='#ffd84d';for(const x of[b[0],b[2]])for(const y of[b[1],b[3]])g.fillRect(x*k-4,y*k-4,8,8);}});
+}
+function edges(b,x,y){const r=9/k,inX=x>b[0]-r&&x<b[2]+r,inY=y>b[1]-r&&y<b[3]+r;
+  if(!inX||!inY)return null;
+  return{l:Math.abs(x-b[0])<r,r:Math.abs(x-b[2])<r,t:Math.abs(y-b[1])<r,b:Math.abs(y-b[3])<r};}
+const pos=e=>{const r=cv.getBoundingClientRect();return[Math.min(W,Math.max(0,(e.clientX-r.left)/k)),Math.min(H,Math.max(0,(e.clientY-r.top)/k))];};
+cv.onpointerdown=e=>{
+  if(!ready||e.button)return;cv.setPointerCapture(e.pointerId);const[x,y]=pos(e);
+  const order=boxes.map((_,n)=>n).sort((a,b)=>(b===sel)-(a===sel));
+  for(const n of order){const h=edges(boxes[n],x,y);if(!h)continue;
+    sel=n;const any=h.l||h.r||h.t||h.b;drag={kind:any?'size':'move',h,x,y,from:[...boxes[n]]};draw();return;}
+  boxes.push([x,y,x,y]);sel=boxes.length-1;drag={kind:'new',x,y};draw();
+};
+cv.onpointermove=e=>{
+  if(!drag)return;const[x,y]=pos(e),b=boxes[sel];
+  if(drag.kind==='new'){boxes[sel]=[Math.min(x,drag.x),Math.min(y,drag.y),Math.max(x,drag.x),Math.max(y,drag.y)];}
+  else if(drag.kind==='move'){const f=drag.from,dx=Math.min(W-f[2],Math.max(-f[0],x-drag.x)),dy=Math.min(H-f[3],Math.max(-f[1],y-drag.y));
+    boxes[sel]=[f[0]+dx,f[1]+dy,f[2]+dx,f[3]+dy];}
+  else{if(drag.h.l)b[0]=Math.min(x,b[2]-3);if(drag.h.r)b[2]=Math.max(x,b[0]+3);if(drag.h.t)b[1]=Math.min(y,b[3]-3);if(drag.h.b)b[3]=Math.max(y,b[1]+3);}
+  if(drag.kind!=='new'&&Math.hypot(x-drag.x,y-drag.y)*k>1)dirty=true;
+  draw();
+};
+cv.onpointerup=()=>{
+  if(!drag)return;if(drag.kind==='new'){const b=boxes[sel];if(b[2]-b[0]<6||b[3]-b[1]<6){boxes.splice(sel,1);sel=-1;}else dirty=true;}
+  drag=null;draw();
+};
+function del(){if(sel>=0){boxes.splice(sel,1);sel=-1;dirty=true;draw();}else $('note').textContent='Click a box first.';}
+async function save(empty){
+  if(!ready)return;
+  if(!empty&&!boxes.length){$('note').textContent='No boxes drawn. If there is no kidney, press N.';return;}
+  if(!empty&&boxes.length>2&&!confirm(`${boxes.length} boxes drawn. Save anyway?`))return;
+  if(empty&&boxes.length&&!confirm('Remove the boxes and mark this image as having no kidney?'))return;
+  const c=cur(),it=c[i];ready=false;
+  const r=await fetch('/save/'+it.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({boxes:empty?[]:boxes})}).catch(()=>null);
+  if(!r||!r.ok){ready=true;$('note').textContent='Not saved. Is the black window still open?';return;}
+  it.checked=true;dirty=false;
+  if(i===c.length-1){jump();}else{i++;load();}
+}
+function go(d){if(dirty&&!confirm('Leave without saving your changes?'))return;i+=d;load();}
+function todo(){if(dirty&&!confirm('Leave without saving your changes?'))return;jump();}
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('todo').onclick=todo;$('del').onclick=del;$('none').onclick=()=>save(true);$('save').onclick=()=>save(false);
+let was=location.hash==='#check'?'check':'train';$('split').value=was;$('split').onchange=e=>{if(dirty&&!confirm('Leave without saving your changes?')){e.target.value=was;return;}was=e.target.value;e.target.blur();jump();};
+$('bright').oninput=$('contrast').oninput=draw;window.onresize=size;
+onkeydown=e=>{if(e.target.tagName==='SELECT'||e.repeat)return;
+  const f={Enter:()=>save(false),n:()=>save(true),N:()=>save(true),Delete:del,Backspace:del,u:todo,U:todo,ArrowLeft:()=>go(-1),ArrowRight:()=>go(1)}[e.key];
+  if(f&&!(e.target.type==='range'&&e.key.startsWith('Arrow'))){e.preventDefault();document.activeElement.blur();f();}};
+start();
+</script></body></html>

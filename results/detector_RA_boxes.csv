@@ -1,0 +1,3 @@
+detector,conf,params,images,kidneys,found,missed,false_boxes,recall,precision,slices_with_every_kidney_found
+YOLO11s,0.6,9428179,89,177,173,4,2,0.9774011299435028,0.9885714285714285,0.9550561797752809
+YOLO11n,0.85,2604883,89,177,171,6,0,0.9661016949152542,1.0,0.9325842696629213

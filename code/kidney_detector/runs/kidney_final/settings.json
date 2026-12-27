@@ -1,0 +1,14 @@
+{
+ "conf": 0.6,
+ "imgsz": 640,
+ "validation": {
+  "images": 97,
+  "kidneys": 193,
+  "found": 193,
+  "missed": 0,
+  "false_boxes": 0,
+  "recall": 1.0,
+  "precision": 1.0,
+  "slices_with_every_kidney_found": 1.0
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "dev_FP": {
+  "n": 21,
+  "yes": 5,
+  "unsure": 10,
+  "no": 6
+ },
+ "left_out_FP": {
+  "n": 1,
+  "yes": 0,
+  "unsure": 0,
+  "no": 1
+ },
+ "ra_FN": {
+  "n": 10,
+  "yes": 5,
+  "unsure": 2,
+  "no": 3
+ },
+ "ra_FP": {
+  "n": 3,
+  "yes": 0,
+  "unsure": 1,
+  "no": 2
+ },
+ "right_stone": {
+  "n": 18,
+  "yes": 18,
+  "unsure": 0,
+  "no": 0
+ },
+ "right_plain": {
+  "n": 17,
+  "yes": 0,
+  "unsure": 0,
+  "no": 17
+ },
+ "all": {
+  "n": 70,
+  "yes": 28,
+  "unsure": 13,
+  "no": 29,
+  "as_label": 49,
+  "against_label": 8,
+  "patients": 57
+ },
+ "side": {
+  "named": 38,
+  "same": 38,
+  "dev_FP_named": 14,
+  "dev_FP_same": 14
+ },
+ "size_in_errors": {
+  "tiny": 21,
+  "medium": 1,
+  "small": 1
+ }
+}

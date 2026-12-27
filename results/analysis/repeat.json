@@ -1,0 +1,32 @@
+{
+ "own_settings": {
+  "FP": 2,
+  "FN": 10,
+  "wrong": 12,
+  "n": 1876,
+  "accuracy": 0.9936034115138592
+ },
+ "released_settings": {
+  "FP": 2,
+  "FN": 8,
+  "wrong": 10,
+  "n": 1876,
+  "accuracy": 0.9946695095948828
+ },
+ "released": {
+  "FP": 3,
+  "FN": 10,
+  "wrong": 13,
+  "n": 1876,
+  "accuracy": 0.9930703624733476
+ },
+ "same_answers": 1873,
+ "AUC": 0.999072457442165,
+ "single_wrong": [
+  9,
+  13,
+  24,
+  22,
+  11
+ ]
+}

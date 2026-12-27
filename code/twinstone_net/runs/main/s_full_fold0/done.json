@@ -1,0 +1,18 @@
+{
+ "size": "s",
+ "variant": "full",
+ "params": 1305704,
+ "peak_gb": 3.3389129638671875,
+ "cfg": {
+  "epochs": 24,
+  "per_epoch": 1536,
+  "batch": 12,
+  "lr": 0.0001,
+  "head_lr": 0.0005,
+  "wd": 0.05,
+  "warmup": 1,
+  "ema": 0.998,
+  "folds": 5,
+  "seed": 42
+ }
+}
